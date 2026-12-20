@@ -6,6 +6,22 @@
   const header = document.querySelector('.site-head');
   const year = document.getElementById('year');
   const mobile = matchMedia('(max-width: 880px)');
+  const switcher = document.querySelector('.theme-switch');
+  function applyTheme(name) {
+    root.dataset.theme = name;
+    document.querySelector('meta[name=theme-color]').content = name === 'dark' ? '#060b17' : '#ffffff';
+    switcher.title = name === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    switcher.setAttribute('aria-label', switcher.title);
+  }
+  applyTheme(root.dataset.theme);
+  switcher.hidden = false;
+  switcher.addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('gts-appearance', root.dataset.theme) } catch {}
+  });
+  window.addEventListener('pageshow', () => {
+    try { applyTheme(localStorage.getItem('gts-appearance') === 'light' ? 'light' : 'dark') } catch {}
+  });
 
   function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
@@ -34,6 +50,16 @@
   window.addEventListener('pageshow', () => setMenu(false));
   year.textContent = String(new Date().getFullYear());
   root.classList.add('js');
+
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    for (const card of document.querySelectorAll('.service-card')) {
+      card.addEventListener('pointermove', e => {
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--x', (e.clientX - box.left) + 'px');
+        card.style.setProperty('--y', (e.clientY - box.top) + 'px');
+      });
+    }
+  }
 
   const filters = document.querySelector('.filters');
   if (filters) {
