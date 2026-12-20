@@ -175,6 +175,39 @@
   },{rootMargin:'0px 0px -4% 0px'});
   root.classList.add('watch');
   all('[data-reveal]').forEach(node=>reveal.observe(node));
+  // The film has no sound. The adjacent description covers both demonstrations.
+  const scene=$('.cinema');
+  const trigger=$('#watch-reel');
+  const reel=$('#showreel');
+  const movie=reel.querySelector('video');
+  if(typeof reel.showModal==='function'){
+    trigger.addEventListener('click',e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      if(!movie.src){
+        movie.poster='assets/reel-cover.jpg';
+        movie.src=trigger.href;
+      }
+      reel.showModal();
+      if(!reduce.matches) movie.play().catch(()=>{});
+    });
+    reel.querySelector('button').addEventListener('click',()=>reel.close());
+    reel.querySelector('a[href="#work"]').addEventListener('click',()=>reel.close());
+    reel.addEventListener('click',e=>{
+      if(e.target!==reel)return;
+      const box=reel.getBoundingClientRect();
+      if(e.clientX<box.left||e.clientY<box.top||e.clientX>box.right||e.clientY>box.bottom)reel.close();
+    });
+    reel.addEventListener('close',()=>{movie.pause();movie.currentTime=0});
+    movie.addEventListener('error',()=>{
+      const info=reel.querySelector('#film-description');
+      if(info.querySelector('a'))return;
+      const link=document.createElement('a');
+      link.href=trigger.href;link.textContent='Download the showreel';link.download='Gillani-Showreel.mp4';
+      info.append(' ',link);
+    });
+  }
+
   const chapterLinks=all('#mast nav a[href^="#"]').map(link=>[link,$(link.hash)]);
   const posters=all('.poster');
   const bar=$('#mast'), progress=$('.reading-line'),contact=$('#contact');
@@ -201,6 +234,7 @@
       timeline.style.setProperty('--progress',clamp((cursor-positions[0])/(box.height-36)));
     }
     const frozen=quiet();
+    if(!frozen && scrollY<h) scene.style.setProperty('--pan',Math.min(32,scrollY*.056)+'px');
     posters.forEach((p,i)=>{
       const r=distances[i];
       if(r.bottom>=0 && r.top<=h)p.style.setProperty('--drift',frozen?0:(clamp((h-r.top)/(h+r.height))-.5)*Math.min(65,r.height*.15));

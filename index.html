@@ -15,9 +15,11 @@
     (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 })();
 </script>
+  <link rel="preload" as="image" href="assets/workshop.webp" media="(min-width: 741px)">
+  <link rel="preload" as="image" href="assets/workshop-small.webp" media="(max-width: 740px)">
   <link rel="canonical" href="https://syedhabibahmadg.github.io/gillani-technologies-solution/">
   <link rel="icon" href="assets/icon-48.png" sizes="48x48">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/gillani.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
 
   <link rel="stylesheet" href="assets/site.css?v=2">
@@ -27,10 +29,11 @@
   <meta property="og:url" content="https://syedhabibahmadg.github.io/gillani-technologies-solution/">
   <meta property="og:title" content="Gillani Technologies Solution | Web, Mobile &amp; AI Development">
   <meta property="og:description" content="Gillani Technologies Solution builds custom web and mobile apps, AI tools and workflow automation. Explore our work and plan your project.">
-  <meta property="og:image" content="https://syedhabibahmadg.github.io/gillani-technologies-solution/assets/share.jpg">
-  <meta property="og:image:alt" content="Gillani Technologies Solution, custom software development">
+  <meta property="og:image" content="https://syedhabibahmadg.github.io/gillani-technologies-solution/assets/business-cover.jpg">
+  <meta property="og:image:alt" content="Gillani Technologies Solution — Custom software for your business">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://syedhabibahmadg.github.io/gillani-technologies-solution/#studio", "name": "Gillani Technologies Solution", "url": "https://syedhabibahmadg.github.io/gillani-technologies-solution/", "logo": "https://syedhabibahmadg.github.io/gillani-technologies-solution/assets/icon-512.png", "telephone": "+923258251918", "description": "Gillani Technologies Solution builds custom web and mobile apps, AI tools and workflow automation. Explore our work and plan your project.", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+923258251918", "url": "https://wa.me/923258251918", "availableLanguage": ["English", "Urdu"]}}</script>
 
@@ -64,48 +67,32 @@
 :is(#mast,#studio) ::selection{background:var(--brick);color:var(--button-label)}
 #mast{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--rule)}
 #mast.stuck{background:color-mix(in srgb,var(--paper) 89%,transparent);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
-#mast .bound,#studio .sheet{width:var(--measure);margin-inline:auto;position:relative}
+#mast .bound{width:var(--measure);margin-inline:auto;position:relative}
 #mast .bound{height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
 #mast .identity{display:inline-flex;align-items:center;gap:10px;justify-self:start}
 #mast .identity svg{width:44px;height:44px;color:var(--brick)}
 #mast .identity b{font:800 1.68rem/1 var(--display);letter-spacing:-.055em}
 #mast .identity small{display:block;margin-top:4px;font:600 .6875rem/1.1 var(--reading);letter-spacing:-.02em;white-space:nowrap}
-#mast nav,#mast .actions,#studio .prompts,#studio .services,#studio .services li,#studio .discipline{display:flex;align-items:center}
+#mast nav,#mast .actions,#studio .prompts,#studio .discipline{display:flex;align-items:center}
 #mast nav{gap:clamp(22px,2.75vw,52px)}
 #mast nav a{display:flex;align-items:center;height:44px;font-size:.97rem;font-weight:550;letter-spacing:-.015em;position:relative;color:var(--type)}
 #mast nav a:after{content:"";position:absolute;inset:auto 0 6px;height:1px;background:var(--brick);opacity:0}
 #mast nav a:hover:after{opacity:1}
 #mast .actions{justify-self:end;gap:clamp(12px,1.5vw,30px)}
-#mast .round,#studio .motion{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule)}
-#mast .round:hover,#studio .motion:hover{background:var(--sheet)}
+#mast .round{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule)}
+#mast .round:hover{background:var(--sheet)}
 #mast .menu-btn{display:none}
 #mast .mode svg{width:21px;height:21px}
 [data-theme=dark] #mast .night,[data-theme=light] #mast .day,#mast [aria-expanded=true] .bars,#mast [aria-expanded=false] .close{display:none}
 #studio{position:relative;overflow:clip;isolation:isolate}
-#studio .sheet{min-height:max(calc(100svh - var(--bar) - 1px),min(40vw,970px));display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-  padding-block:clamp(54px,5vw,110px) clamp(48px,4.8vw,110px)}
-#studio .discipline{gap:12px;font-size:var(--step-1);font-weight:650;line-height:1.4;text-transform:uppercase;letter-spacing:.115em;margin:0 0 clamp(24px,2.05vw,50px);color:var(--type)}
-#studio .discipline svg{width:23px;color:var(--brick)}
+
 #studio h1{width:100%;font:760 clamp(3.8rem,6.33vw,10rem)/1.02 var(--display);letter-spacing:-.044em;word-spacing:.027em;margin:0 0 0 -.037em;color:var(--type);text-wrap:initial}
 #studio .mask{display:block;overflow:hidden;padding:.05em 0 .2em .04em;margin:-.05em 0 -.2em -.04em}
 #studio .line{display:block;white-space:nowrap;width:max-content}
-#studio .accent{position:relative;display:inline-block;color:var(--brick)}
-#studio .swash{position:absolute;left:.015em;width:97%;height:.16em;bottom:-.145em;overflow:visible;fill:currentColor}
-#studio .studio-deck{color:var(--secondary);font:450 clamp(1.0625rem,1.35vw,var(--step1))/1.6 var(--reading);letter-spacing:-.017em;max-width:min(52%,26.2em);margin:clamp(33px,2.8vw,60px) 0 0}
-#studio .prompts{gap:clamp(28px,2.6vw,50px);margin-top:clamp(24px,2.2vw,42px)}
 #mast .begin,#studio .begin,#studio .process{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:14px;font-weight:600;letter-spacing:-.014em;line-height:1.2;min-height:48px}
 #mast .begin,#studio .begin{position:relative;isolation:isolate;overflow:hidden;background:var(--type);color:var(--paper);padding:0 23px;border-radius:50px;font-size:.9375rem}
 #studio .begin{padding:0 28px;min-height:60px;gap:24px;background:var(--brick);color:var(--button-label);font-size:1.0625rem}
-#studio .process{gap:12px}
 #studio .process:hover{text-decoration:underline;text-underline-offset:5px}
-#studio .services{gap:0;list-style:none;margin:clamp(40px,4vw,76px) 0 0;padding:0;color:var(--secondary);font-size:.94rem;font-weight:550;letter-spacing:-.01em}
-#studio .services li{gap:9px;line-height:1.35;white-space:nowrap}
-#studio .services li+li{border-left:1px solid var(--rule);margin-left:24px;padding-left:24px}
-#studio .services svg{width:20px;height:20px}
-#studio .art{position:absolute;width:46.5%;right:-6.15%;top:50%;margin-top:-22.6%;aspect-ratio:1;pointer-events:none;z-index:-1;color:var(--brick)}
-#studio .art canvas{display:block;width:100%;height:100%;position:relative}
-#studio .motion{position:absolute;right:0;bottom:clamp(35px,4vw,84px);color:var(--secondary);width:40px;height:40px}
-#studio .motion[data-paused=true] .pause,#studio .motion[data-paused=false] .play,#studio .motion[hidden]{display:none}
 
 /* LAYOUT — tablet and compact navigation */
 @media(max-width:1099px){
@@ -116,11 +103,6 @@
   #studio h1{font-size:6.45vw}
 }
 @media(min-width:900px) and (max-height:800px){
-  #studio .sheet{padding-block:clamp(34px,5.4vh,44px)}
-  #studio .services{margin-top:34px}
-  #studio .discipline{margin-bottom:21px}
-  #studio .studio-deck{margin-top:32px}
-  #studio .prompts{margin-top:24px}
 }
 @media(max-width:899.98px){
   :root{--bar:74px;--measure:89%}
@@ -130,23 +112,11 @@
   #mast.open nav{display:block}
   #mast nav a{font-size:1.125rem;height:52px}
   #mast .actions{gap:12px}
-  #studio .sheet{min-height:0;padding-block:64px}
   #studio h1{font-size:7.35vw}
-  #studio .art{top:auto;bottom:7%;width:41%;margin-top:0}
-  #studio .studio-deck{max-width:56%}
   #studio .begin{padding-inline:20px;gap:12px;min-height:54px;font-size:1rem}
-  #studio .prompts{gap:24px}
-  #studio .services li+li{margin-left:16px;padding-left:16px}
 }
 @media(max-width:740px){
-  #studio .sheet{padding-block:48px 36px}
   #studio h1{font-size:9.35vw}
-  #studio .art{position:relative;inset:auto;width:min(102%,400px);align-self:center;margin:22px auto 0}
-  #studio .studio-deck{max-width:29em;margin-top:30px}
-  #studio .motion{bottom:28px}
-  #studio .services{margin-top:34px}
-  #studio .prompts{gap:26px}
-  #studio .discipline{margin-bottom:21px;font-size:.72rem}
 }
 @media(max-width:555px){
   :root{--bar:68px}
@@ -158,14 +128,7 @@
   #mast .round{border:0;width:38px}
   #mast .begin{min-height:39px;padding-inline:14px;font-size:.82rem}
   #mast .begin svg{display:none}
-  #studio .services{font-size:.825rem}
-  #studio .services li{gap:6px}
-  #studio .services li+li{margin-left:12px;padding-left:12px}
-  #studio .services svg{width:17px;height:17px}
-  #studio .prompts{gap:20px;font-size:.925rem}
   #studio .begin{padding-inline:18px;gap:10px;font-size:.9375rem}
-  #studio .process{gap:7px}
-  #studio .studio-deck{font-size:1.025rem}
 }
 @media(max-width:389px){
   #mast .bound{gap:4px}
@@ -174,15 +137,10 @@
   #mast .identity b{font-size:1.24rem}
   #mast .begin{padding-inline:10px;font-size:.75rem}
   #mast .round{width:33px}
-  #studio .prompts{gap:14px;font-size:.852rem}
   #studio .begin{font-size:.86rem;padding-inline:14px;gap:6px;min-height:50px}
   #studio .prompts svg{width:17px}
-  #studio .services li+li{margin-left:9px;padding-left:9px}
-  #studio .services{font-size:.75rem}
 }
 @media(max-width:345px){
-  #studio .services svg{display:none}
-  #studio .prompts{flex-wrap:wrap;gap:9px}
   #mast .identity svg{display:none}
 }
 /* A11Y */
@@ -199,13 +157,8 @@
 @keyframes spin-mode{from{transform:rotate(0)}to{transform:rotate(180deg)}}
 @media(prefers-reduced-motion:no-preference){
   #mast{animation:enter-bar .55s var(--slide) backwards}
-  #studio .discipline,#studio .art{animation:show-copy .75s .1s ease backwards}
   #studio .line{animation:rise-line 900ms var(--slide) backwards}
   #studio .mask:nth-child(2) .line{animation-delay:100ms}
-  #studio .mask:nth-child(3) .line{animation-delay:200ms}
-  #studio .swash{animation:draw-stroke 600ms 1100ms var(--slide) backwards}
-  #studio .studio-deck{animation:show-copy 480ms 800ms ease-out backwards}
-  #studio .prompts{animation:show-copy 480ms 1100ms ease-out backwards}
   #studio .services.wait li{opacity:0}
   #studio .services.in li{animation:lift-label .48s var(--slide) backwards;animation-delay:calc(var(--delay,0ms) + var(--i) * 80ms)}
   :is(#mast,#studio) .begin{transition:transform .26s var(--slide)}
@@ -225,7 +178,6 @@
 }
 @media(prefers-reduced-motion:reduce){
   :is(#mast,#studio),:is(#mast,#studio) *,:is(#mast,#studio) *::before,:is(#mast,#studio) *::after{animation:none!important;transition:none!important;transform:none!important}
-  #studio .motion{display:none}
 }
 </style>
 <!-- Google Fonts: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&family=Manrope:wght@400..800&display=swap
@@ -325,8 +277,8 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
-  <link rel="stylesheet" href="assets/home.css">
-  <script src="assets/home.js" defer></script>
+  <link rel="stylesheet" href="assets/home.css?v=4">
+  <script src="assets/home.js?v=4" defer></script>
 </head>
 <body class="page-index">
 <a class="studio-skip" href="#main">Skip to content</a>
@@ -340,7 +292,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <b>Gillani <small>Technologies Solution</small></b>
     </a>
     <nav id="studio-nav" aria-label="Main">
-      <a href="#work">Work</a>
+      <a href="#work">Our work</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="about.html">About</a>
@@ -363,30 +315,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </header>
 <main id="main">
 <section id="studio" aria-labelledby="studio-title">
-  <div class="sheet">
-    <p class="discipline"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.1" aria-hidden="true"><path d="M12 0v24M0 12h24M3.51 3.51l16.98 16.98M3.51 20.49 20.49 3.51"/></svg> Software development studio</p>
-    <h1 id="studio-title">
-      <span class="mask"><span class="line">We build software</span></span>
-      <span class="mask"><span class="line">that your customers</span></span>
-      <span class="mask"><span class="line"><span class="accent">actually<svg class="swash" viewBox="0 0 355 18" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M1 14Q52 4 127 2C190-1 268 1 329 9L353 13Q357 15 347 15C266 8 185 6 110 10L28 16C14 17 -6 18 1 14Z"/>
-      </svg></span> use.</span></span>
-    </h1>
-    <p class="studio-deck">Websites, mobile apps, and AI tools for companies that want to move faster, from first sketch to launch.</p>
-    <div class="prompts">
-      <a class="begin" href="#plan" data-planner>Start a project <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-      <a class="process" href="#process">See how we work <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+  <div class="cinema">
+    <picture aria-hidden="true">
+      <source media="(max-width:740px)" srcset="assets/workshop-small.webp">
+      <img src="assets/workshop.webp" width="1839" height="855" alt="" fetchpriority="high">
+    </picture>
+    <div class="sheet">
+      <p class="discipline">Software development studio</p>
+      <h1 id="studio-title">
+        <span class="mask"><span class="line">Custom software</span></span>
+        <span class="mask"><span class="line">for your <span class="accent">business.</span></span></span>
+      </h1>
+      <p class="studio-deck">We build websites, mobile apps and AI tools that help your customers book, buy and get support.</p>
+      <div class="prompts">
+        <a class="begin" href="contact.html" data-planner>Start a project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a class="process" id="watch-reel" aria-haspopup="dialog" href="assets/gillani-reel.mp4">
+          <span class="film-play"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3v18l15-9z"/></svg></span>
+          Watch showreel
+        </a>
+      </div>
     </div>
-    <ul class="services" aria-label="Services">
-      <li style="--i:0"><a data-jump="web" href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20"/></svg>Web</a></li>
-      <li style="--i:1"><a data-jump="mobile" href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5.5" y="1.6" width="13" height="20.8" rx="2.8"/><path d="M10 19h4"/></svg>Mobile</a></li>
-      <li style="--i:2"><a data-jump="ai" href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 3q1.6 9 9 10-7.6 1-9 10-1.4-9-9-10Q8.5 12 10 3ZM19 1v7m-3.5-3.5h7"/></svg>AI &amp; automation</a></li>
-    </ul>
-    <div class="art" aria-hidden="true"><canvas width="520" height="520"></canvas></div>
-    <button class="motion" type="button" data-paused="false" aria-label="Pause artwork motion" title="Pause artwork motion" hidden>
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="pause" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="play" d="M5 2 17 10 5 18Z"/></svg>
-    </button>
+    <a class="explore" href="#work">Explore our work <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a>
   </div>
+  <ul class="services" aria-label="Explore our services">
+    <li style="--i:0"><a data-jump="web" href="#services"><svg width="28" height="28" viewBox="0 0 24 24" stroke-width="1.55" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9h20M6 6.5h.1M9 6.5h.1m1 6-2 2 2 2m4-4 2 2-2 2"/></svg><span>Web development</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li style="--i:1"><a data-jump="mobile" href="#services"><svg width="28" height="28" viewBox="0 0 24 24" stroke-width="1.55" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 5h4M11 19h2"/></svg><span>Mobile apps</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li style="--i:2"><a data-jump="ai" href="#services"><svg width="28" height="28" viewBox="0 0 24 24" stroke-width="1.55" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3q1.4 9 9 10-7.6 1-9 10-1.4-9-9-10Q8.5 12 10 3ZM19 1v7m-3.5-3.5h7"/></svg><span>AI &amp; automation</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+<li style="--i:3"><a data-jump="custom" href="#services"><svg width="28" height="28" viewBox="0 0 24 24" stroke-width="1.55" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>Custom software</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></li>
+  </ul>
 </section>
 <script>
 (() => {
@@ -400,11 +356,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const small = matchMedia('(max-width:899.98px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const system = matchMedia('(prefers-color-scheme: dark)');
-  const canvas = hero.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const motion = hero.querySelector('.motion');
-  const clamp = (n,lo,hi) => Math.max(lo,Math.min(hi,n));
-
   // A11Y — Disclosure navigation. Escape returns focus to its trigger.
   function openMenu(open) {
     head.classList.toggle('open',open);
@@ -431,93 +382,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   addEventListener('scroll',onScroll,{passive:true});
   onScroll();
 
-  // ANIMATION — draw a family of closed curves on a common, slowly bending axis.
-  // Cache the trigonometry. The folded edge is formed by line density alone.
-  const {cos,sin,PI} = Math;
-  const points = Array.from({length:241},(_,i) => {
-    const t = i * 2 * PI / 240;
-    return [cos(t),sin(t),sin(2*t),cos(2*t),cos(3*t),sin(3*t)];
-  });
-  let bias=0, aim=0;
-  let elapsed=0, last=0, tick=0, visible=false, paused=false;
-  let x=0,y=0,tx=0,ty=0,parallax=0,color,side;
-  function paint() {
-    if (!ctx || !side) return;
-    const phase=.64 + .36*sin(elapsed*.34) + .18*x + bias;
-    const turn=-.51 + .15*sin(elapsed*.26) + .12*y;
-    const fold=31+11*cos(elapsed*.42)+6*y;
-    const shift=sin(elapsed*.23)*.68, wave=cos(shift), bend=sin(shift);
-    const scale=canvas.width/465;
-    const a=cos(phase),b=sin(phase);
-    ctx.resetTransform();
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.translate(canvas.width*.5,canvas.height*.5);
-    const offset=Math.round(parallax*100)/100;
-    if (canvas.style.top!==offset+'px') canvas.style.top=offset+'px';
-    ctx.scale(scale,scale);
-    ctx.rotate(turn);
-    ctx.strokeStyle=color;
-    const count=side<370?43:62;
-    ctx.lineWidth=side<370?1.45:1.07;
-    for(let n=0;n<count;n++){
-      const u=n*2/(count-1)-1;
-      ctx.beginPath();
-      for(let i=0;i<points.length;i++){
-        const [c,s,d,e,f,g]=points[i];
-        const radius=120 + 63*u*(e*a-d*b);
-        ctx.lineTo(radius*c,radius*s*.72+65*u*(d*a+e*b)+fold*(f*wave-g*bend));
-      }
-      ctx.closePath();
-      ctx.stroke();
-    }
-  }
-  function fit(){
-    side=canvas.getBoundingClientRect().width;
-    const px=Math.round(side*Math.min(devicePixelRatio||1,2));
-    if(canvas.width!==px) canvas.width=canvas.height=px;
-    paint();
-  }
-  function frame(time) {
-    tick=requestAnimationFrame(frame);
-    if (time-last < 1000/60-.45) return;
-    elapsed+=last ? Math.min(time-last,50)/1000 : 0;
-    last=time;
-    bias+=(aim-bias)*.055; x+=(tx-x)*.08; y+=(ty-y)*.08;
-    parallax+=(clamp(scrollY*.075,0,40)-parallax)*.08;
-    paint();
-  }
-  function playback() {
-    cancelAnimationFrame(tick);
-    last=0;
-    if (reduced.matches) {
-      elapsed=bias=x=y=tx=ty=parallax=0;
-      paint();
-    } else if (visible && !paused && !document.hidden && ctx) {
-      tick=requestAnimationFrame(frame);
-    }
-  }
-  hero.querySelectorAll('[data-jump]').forEach((label,i)=>{
-    for(const event of ['pointerenter','focus']) label.addEventListener(event,()=>aim=[-.95,.84,1.68][i]);
-    for(const event of ['pointerleave','blur']) label.addEventListener(event,()=>aim=0);
-  });
-  motion.hidden=!ctx;
-  motion.addEventListener('click',()=>{
-    paused=!paused;
-    root.classList.toggle("still",paused);
-    motion.dataset.paused=String(paused);
-    motion.title=paused?'Resume artwork motion':'Pause artwork motion';
-    motion.setAttribute('aria-label',motion.title);
-    playback();
-  });
-  hero.addEventListener('pointermove',e=>{
-    if(reduced.matches || paused || e.pointerType==='touch')return;
-    tx=e.clientX/innerWidth*2-1; ty=e.clientY/innerHeight*2-1;
-  },{passive:true});
-  hero.addEventListener('pointerleave',()=>{tx=ty=0});
-  new ResizeObserver(fit).observe(canvas);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback()}).observe(hero);
-  document.addEventListener('visibilitychange',playback);
-  reduced.addEventListener('change',playback);
   const services=hero.querySelector('.services');
   if(!reduced.matches){
     services.classList.add('wait');
@@ -548,14 +412,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function apply(theme){
     root.dataset.theme=theme;
     const styles=getComputedStyle(root);
-    color=styles.getPropertyValue('--brick').trim();
     document.querySelector('meta[name=theme-color]').content=styles.getPropertyValue('--paper').trim();
     mode.title=theme==='dark'?'Switch to light mode':'Switch to dark mode';
     mode.setAttribute('aria-label',mode.title);
-    paint();
   }
   apply(root.dataset.theme);
-  fit();
   let saved;
   try{saved=localStorage.getItem('gts-appearance')}catch{}
   system.addEventListener('change',e=>{if(!saved)apply(e.matches?'dark':'light')});
@@ -603,8 +464,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         for(const glyph of copy.querySelectorAll('.day,.night')){
           glyph.style.display=glyph.classList.contains(next==='dark'?'day':'night')?'block':'none';
         }
-        const snapshot=copy.querySelector('canvas');
-        if(snapshot)snapshot.getContext('2d').drawImage(canvas,0,0);
         overlay.append(copy);
       }
       apply(previous);
@@ -747,6 +606,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="bottom-rule"><span>© <span id="year">2026</span> Gillani Technologies Solution</span><span>Lahore, Pakistan</span></div>
   </div>
 </footer>
+<dialog id="showreel" aria-labelledby="film-title">
+  <div class="film-header"><h2 id="film-title">Selected work</h2><button type="button" autofocus aria-label="Close showreel"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <video playsinline controls preload="none" width="1280" height="720" aria-label="Gillani Technologies Solution project showreel" aria-describedby="film-description"></video>
+  <p id="film-description">Tutor Studio answers spoken textbook questions with diagrams. CSV Preflight Kit catches missing spreadsheet values before import.</p>
+  <div class="film-links"><a href="#work">Explore projects</a><a href="contact.html" data-planner>Start a project <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</dialog>
 <dialog id="planner" aria-labelledby="planner-title" class="panel">
       <form id="project-steps">
         <div class="panel-top"><div><svg class="icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg> Project planner</div>
