@@ -1,0 +1,566 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0c1222;
+  --text: #505c70;
+  --blue: #2456f7;
+  --deep: #123fdb;
+  --light: #f6f8fe;
+  --edge: #e2e7f1;
+  --max: 1248px;
+  --gutter: 6.5%;
+  --head: 88px;
+  --space: clamp(72px, 7vw, 108px);
+  --radius: 18px;
+  --ease: .22s cubic-bezier(.2,.65,.36,1);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--head) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+*, *::before, *::after {box-sizing: border-box}
+body, h1, h2, h3, p, ul, ol, figure {margin: 0}
+body {
+  min-width: 280px;
+  font: 400 16px/1.6 "DM Sans", Arial, sans-serif;
+  color: var(--ink);
+  background: white;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 {font-weight: 680; line-height: 1.08; letter-spacing: -.055em; text-wrap: balance}
+h1 {font-size: clamp(48px,5.2vw,78px)}
+h2 {font-size: clamp(38px,3.7vw,56px)}
+h3 {font-size: clamp(24px,2vw,31px); letter-spacing: -.043em; line-height: 1.2}
+em {color: var(--blue); font-style: normal}
+p {font-size: 17px; color: var(--text); letter-spacing: -.012em; line-height: 1.65}
+a {color: inherit; text-decoration: none}
+a, button, input, select, textarea, summary {font: inherit; -webkit-tap-highlight-color: transparent}
+a, button, summary, select {cursor: pointer}
+button {border: 0; background: none; color: inherit; padding: 0}
+a, button, summary {transition: color var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease), transform var(--ease)}
+a:focus-visible, button:focus-visible, summary:focus-visible {outline: 3px solid #588bff; outline-offset: 4px; border-radius: 5px}
+::selection {background: #cfddff; color: #0b236d}
+img,svg {display: block; max-width: 100%}
+img {height: auto}
+svg {flex: none}
+[hidden] {display: none !important}
+.icon {width: 21px; height: 21px}
+.wrap {width: min(calc(100% - var(--gutter)*2),var(--max)); margin-inline: auto}
+.block {padding-block: var(--space)}
+.skip, .sr-only {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; clip-path: inset(50%)}
+.skip:focus {clip-path: none; width: auto; height: auto; z-index: 30; padding: 12px 20px; top: 8px; left: 8px; background: white}
+.btn, .text-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-weight: 630;
+  font-size: 16px;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  min-height: 46px;
+}
+.btn {
+  padding: 15px 24px;
+  min-height: 56px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-align: center;
+}
+.btn .icon:not([fill="currentColor"]), .text-link .icon {stroke-width: 2}
+.btn .icon, .text-link .icon, .corner {transition: transform var(--ease)}
+.btn.blue {background: var(--blue); color: white; box-shadow: 0 4px 9px #1644e01f, inset 0 1px #ffffff21}
+.btn.dark {background: var(--ink); color: white}
+.btn.line {background: #ffffffd9; border-color: #ccd3e1}
+.btn.white {background: white; color:var(--deep)}
+.text-link {gap: 7px; color: var(--blue); white-space: nowrap}
+.btn:active,.text-link:active {transform: scale(.98)}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--deep);
+  font-size: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .135em;
+  line-height: 1.4;
+}
+.slashes {
+  display: inline-block;
+  margin: 0 9px 0 11px;
+  width: 4px;
+  height: 14px;
+  flex-shrink: 0;
+  transform: skew(-24deg);
+  background: var(--blue);
+  box-shadow: -7px 0 #99b2ff,7px 0 #163cd4;
+}
+
+/* Header and wordmark */
+.site-head {position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--edge); background: #fffffff7}
+.top {display: flex; align-items: center; justify-content: space-between; min-height: var(--head); gap: 20px}
+.brand {display: inline-flex; align-items: center; gap: 10px; flex: none; line-height: 1; color: var(--ink)}
+.brand img {width: 42px}
+.brand span {display: block; font-weight: 810; font-size: 28px; letter-spacing: -.055em}
+.brand small {display:block; font-size: 12px; margin-top: 3px; letter-spacing: -.006em; font-weight: 610}
+nav, .head-actions {display: flex; align-items: center}
+nav {gap: clamp(25px,3vw,46px)}
+nav a {position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 555; letter-spacing: -.014em; color: #343d50}
+nav [aria-current] {color: var(--blue); font-weight: 680}
+.site-head nav [aria-current]::after {content: ""; position: absolute; inset: auto 1px 1px; height: 2px; background: var(--blue); border-radius: 3px}
+.btn.whatsapp {gap: 10px; min-height: 46px; padding: 12px 21px; font-size: 15px; border-radius: 11px}
+.whatsapp .icon {width: 19px; height: 19px}
+.menu-switch {display: none}
+
+/* Landing page */
+.hero, .intro, .contact-section, .story {position: relative; isolation: isolate}
+.hero {
+  overflow: hidden;
+  background: radial-gradient(ellipse 52% 72% at 86% 68%,#eaf2ff95,transparent),
+              linear-gradient(115deg,white 34%,#fafcff 72%,#f4f8ff);
+}
+.hero-inner {min-height: clamp(532px,43.3vw,656px); display: grid; align-items: center; grid-template-columns: 54% 46%; position: relative}
+.hero-text {position: relative; z-index: 1; padding: 76px 0 84px}
+.hero h1 {font-size: clamp(54px,5.65vw,81px); font-weight: 685; letter-spacing: -.061em; word-spacing: .017em; line-height: 1.045; margin-top: 25px; text-wrap: nowrap}
+.hero p {font-size: clamp(18px,1.44vw,21px); line-height: 1.57; font-weight: 430; letter-spacing: -.017em; max-width: 25.7em; margin-top: 24px; color: #4e5c73}
+.hero-actions {margin-top: 35px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap}
+.hero-actions .icon {width: 22px; height: 22px}
+.hero-art {position: relative; width: 100%; aspect-ratio: 1; justify-self: end; align-self: center; transform: translate(3%,-.5%); mix-blend-mode: multiply}
+.hero-art::before,.intro::before,.portrait::before {
+  content: ""; position: absolute; inset: -24% -55% -25% -26%;
+  background-image: radial-gradient(#5982e74d .95px,transparent 1.2px);
+  background-size: 21px 21px;
+  mask-image: radial-gradient(ellipse closest-side,#000b 35%,transparent 100%);
+}
+.hero-art .layers {
+  position: absolute;
+  width: 96%; left: 2%; top: 2%;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom,#000 90%, transparent 100%),linear-gradient(to right,transparent,#000 4% 96%,transparent);
+  mask-composite: intersect;
+}
+.blueprint {position: absolute; inset: -2% -13% 0 -10%; mask-image: linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent)}
+.blueprint svg {height:100%; width:100%; mask-image: radial-gradient(ellipse 33% 40% at 51% 50%, transparent 75%, black 112%)}
+.stack {border-block: 1px solid var(--edge); background: #fbfcff}
+.stack-inner {display: flex; align-items: center; min-height: clamp(112px,8.5vw,132px); gap: min(4.6vw,68px)}
+.stack-h {
+  display: flex; align-items: center; color: #606c83;
+  font-size: 12px; font-weight: 690; letter-spacing: .11em; text-transform: uppercase;
+  min-height: 34px; padding-right: min(3.4vw,47px); border-right: 1px solid #d8dfea; white-space: nowrap;
+}
+.stack ul {list-style:none; padding: 0; display: flex; flex: 1; align-items: center; justify-content: space-between; color: #526075}
+.stack li {display: inline-flex; gap: 8px; align-items: center; font-size: clamp(18px,1.55vw,23px); font-weight: 630; line-height: 1.2; letter-spacing: -.045em}
+.stack .icon {width: 1.39em; height: 1.39em}
+.tech-react .icon {width: 1.57em; height: 1.57em}
+.tech-python span {font-weight: 555}
+.tech-postgresql span, .tech-pytorch span {font-size: .94em; font-weight: 610}
+.tech-nextdotjs span {letter-spacing: -.055em; font-weight: 720}
+
+/* Services and project grid */
+.section-head {display: flex; justify-content: space-between; gap: 22px; align-items: flex-end; margin-bottom: 42px}
+.section-head h2 {margin-top: 15px}
+.service-cards {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px}
+.service-card {padding: clamp(24px,2.3vw,34px); border: 1px solid #dce3ee; border-radius: var(--radius); background: linear-gradient(145deg,#f8faff,white 70%)}
+.service-head {display: flex; align-items: flex-start; justify-content: space-between}
+.corner {width: 25px; height: 25px; color: #677693}
+.service-icon {height: 55px; width: 55px; border-radius: 15px; background: #e7efff; display: grid; place-items: center; color: var(--blue); flex:none}
+.service-icon .icon {width: 28px; height: 28px}
+.service-card h3 {margin: 36px 0 12px}
+.service-card p {font-size: 16px}
+.work-block, .about-person {background: var(--light); border-block: 1px solid var(--edge)}
+.projects {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 60px 30px}
+.project {display: flex; flex-direction: column}
+.work-info {display: flex; flex-direction: column; flex: 1; padding: 24px 3px 0}
+.category {display: block; font-size: 12px; color: var(--deep); text-transform: uppercase; letter-spacing: .09em; font-weight: 720; margin: 0 0 8px}
+.work-info h3 {margin-bottom: 10px}
+.work-info p {max-width: 53ch; margin-bottom: 10px}
+.work-links {margin-top: auto; display: flex; gap: 10px 24px; flex-wrap: wrap}
+.work-links .text-link {font-size: 15px}
+.work-links .text-link + .text-link {color: var(--ink)}
+.gallery {padding-block: 45px var(--space)}
+.filters {display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px}
+.filters button {min-height: 44px; border: 1px solid #d6dce8; padding: 9px 20px; border-radius: 32px; font-size: 15px; font-weight: 570}
+.filters [aria-pressed="true"] {background: var(--blue); border-color: var(--blue); color: white}
+
+/* Project illustrations */
+.cover {position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 1.67; border-radius: var(--radius); container-type: inline-size; isolation: isolate}
+.cover .icon {width: 1.25em; height: 1.25em}
+.tutor {background: radial-gradient(ellipse at 22% 100%,#93b4ff,transparent 55%),linear-gradient(140deg,#6892ff,#2245dc 74%,#1235b8)}
+.book-orbit {position: absolute; width: 86%; aspect-ratio: 1; border: 1px solid #ffffff44; border-radius: 50%; box-shadow: 0 0 0 7cqw #ffffff0e,0 0 0 14cqw #ffffff0a,0 0 0 21cqw #ffffff06}
+.phone-frame {
+  position: absolute; width: 42%; top: 11%; background: #fcfcff; border: 1.2cqw solid #121627;
+  box-shadow: 0 0 0 .35cqw #9eb0dc,0 4cqw 9cqw #0003; border-radius: 6cqw;
+  padding: 1.7cqw 3.25cqw 12cqw; transform: rotate(-7deg)
+}
+.phone-slot {background: #121627; height: 1.45cqw; width: 26%; margin: 0 auto 2.3cqw; border-radius: 99px}
+.tiny-head {display: flex; gap: .5em; align-items: center; font-size: 2cqw; font-weight: 770; letter-spacing: -.02em}
+.phone-frame .tiny-head .icon, .chat-window .tiny-head .icon {color: var(--blue)}
+.phone-frame small {display: block; font-size: 1.38cqw; margin: 3.8cqw 0 1.3cqw; color: var(--deep); font-weight: 740; letter-spacing: .06em}
+.phone-frame strong {font-size: 4.5cqw; line-height: 1; letter-spacing: -.05em; display: block}
+.wave {display: flex; gap: .6cqw; height: 8cqw; align-items: center; justify-content: center; margin: 3.6cqw auto 2.4cqw}
+.wave i {width: .59cqw; border-radius: 9px; background: var(--blue)}
+.mic {margin: auto; width: 7cqw; height: 7cqw; background: var(--blue); color: white; font-size: 2.6cqw; border-radius: 50%; display: grid; place-items:center}
+.csv {background: radial-gradient(ellipse at 20% 50%,#d2fff0,transparent 68%),linear-gradient(130deg,#afefd7,#5ac6b8)}
+.mini-window,.chat-window {position: relative; background: white; border-radius: 2.4cqw; box-shadow: 0 3cqw 7cqw #03493a33; width: 75%; overflow: hidden; padding: 0 4cqw 3cqw}
+.window-head {display: flex; align-items: center; gap: .8cqw; font-size: 1.95cqw; font-weight: 650; background: #f3f7fa; margin: 0 -4cqw; padding: 1.8cqw 3.2cqw; color: #344055}
+.window-head i {width: 1.3cqw; height: 1.3cqw; background: #b6c4cd; border-radius: 50%}
+.window-head span {margin-left: 17%}
+.sheet-row,.sheet-row span,.result-status {display: flex; gap: 1cqw; align-items: center}
+.sheet-row {margin: 3.6cqw 0 2cqw; font-size: 2.8cqw; letter-spacing: -.04em}
+.sheet-row svg,.result-status {color: #087e64}
+.sheet-row span {margin-left: auto; font-size: 1.8cqw; color: #087e64; font-weight: 700; background: #def9eb; border-radius: 5cqw; padding: .5cqw 1.45cqw}
+.sheet-cells {display: grid; grid-template-columns: 1fr 2fr 1.2fr; font: 1.95cqw/1.3 monospace; color: #475469; background: #e3e9ef; border: 1px solid #e3e9ef; gap: 1px; border-radius: 1cqw; overflow: hidden}
+.sheet-cells span {padding: 1cqw 1.7cqw; background: white}
+.sheet-cells span:nth-child(-n+3) {font-weight: 700; background: #f2f7f9}
+.result-status {font-size: 1.96cqw; font-weight: 600; margin-top: 2.7cqw}
+.search {background: linear-gradient(125deg,#d3c4ff,#9877ed)}
+.search-grid,.traffic-grid {position:absolute; inset: 0; background-image: linear-gradient(#ffffff26 1px,transparent 1px),linear-gradient(90deg,#ffffff26 1px,transparent 1px); background-size: 6cqw 6cqw}
+.chat-window {padding: 4.2cqw; box-shadow: 0 3cqw 6cqw #410b7433}
+.chat-window .tiny-head {font-size: 3cqw; margin-bottom: 3cqw}
+.chat-text,.chat-attachment {width: fit-content; margin: 1cqw 0 0 auto; border-radius: 2cqw; padding: 1cqw 2cqw; font-size: 2.35cqw; background: #f1edff; color: #4b2f9f}
+.chat-attachment,.chat-reply {display:flex; align-items: center; gap: 1cqw; font-size: 2cqw}
+.chat-attachment {border: 1px solid #e7e3f6; background: white}
+.chat-reply {margin: 4cqw 0 7cqw; color: #6d38df; font-size: 2.9cqw; gap: 2cqw}
+.chat-reply span {width: 75%; height: 1.4cqw; background: #e8edf6; border-radius: 2cqw; box-shadow: 0 3.4cqw #e8edf6,0 6.8cqw #e8edf6}
+.traffic {color: white; background: radial-gradient(ellipse at 50% 130%,#075259,#0c1929 75%)}
+.traffic-grid {opacity: .5; transform: perspective(50cqw) rotateX(50deg) scale(1.9); mask-image: linear-gradient(transparent,#000)}
+.scan {z-index: 1; display: grid; place-items: center; gap: 1.4cqw}
+.scan .icon {width: 13cqw; height: 13cqw; color: #63ffe2; stroke-width: 1.4}
+.scan strong {font-size: 5cqw; letter-spacing: -.05em}
+.scan span {font-size: 2cqw; color: #63ffe2; letter-spacing: .2em; font-weight: 600}
+
+/* Common questions, closing section and footer */
+.faq {display: grid; grid-template-columns: 2fr 3fr; align-items: start; gap: 7%}
+.faq h2 {text-wrap: balance}
+.questions {border-top: 1px solid var(--edge)}
+details {border-bottom: 1px solid var(--edge)}
+summary {display: flex; justify-content:space-between; align-items: center; gap: 20px; padding: 24px 0; font-size: 19px; letter-spacing: -.023em; font-weight: 610; list-style: none}
+summary::-webkit-details-marker {display: none}
+summary .icon {color: var(--blue); transition: transform var(--ease); width: 24px; height: 24px}
+details[open] .icon {transform: rotate(45deg)}
+details p {margin: -6px 38px 25px 0; font-size: 16px}
+.end-cta {background: linear-gradient(120deg,#204deb 10%,#2354ff 75%,#386cff); position: relative; isolation: isolate; overflow: hidden; color: white}
+.end-cta::before, .end-cta::after {
+  content: ""; display: block; position: absolute; z-index: -1; width: 50vw; aspect-ratio: 1;
+  border: 1px solid #ffffff38; border-radius: 10%; transform: rotate(40deg) skewX(-14deg);
+  box-shadow: 0 0 0 45px #ffffff07,0 0 0 88px #ffffff07,0 0 0 132px #ffffff06;
+}
+.end-cta::before {left: -37%; top: 20%}
+.end-cta::after {right: -12%; top: 5%}
+.banner {display: flex; justify-content: space-between; align-items: center; padding-block: 75px; gap: 38px}
+.banner .eyebrow {color: white}
+.banner .slashes {background: #fff; box-shadow: -7px 0 #a8c2ff, 7px 0 white}
+.banner h2 {font-size: clamp(46px,4.7vw,72px); margin-top: 16px; line-height: 1.04}
+.banner-actions {display: grid; gap: 15px; margin-right: 6%}
+.banner-actions .btn {min-width: 200px}
+.banner-actions a:not(.btn) {display:flex; align-items:center; gap: 12px; justify-content: center; font-weight: 580; min-height: 44px}
+.banner-actions .icon {width: 19px; height: 19px}
+.foot-main, .foot-end, .social, .foot-end a {display: flex; align-items: center}
+.foot-main, .foot-end {justify-content: space-between; gap: 16px}
+.foot-main {padding-block: 52px 40px}
+.foot-main nav {gap: clamp(15px,2.4vw,36px)}
+.social {gap: 6px}
+.social a, .menu-switch {width: 44px; height: 44px; border-radius: 50%; align-items: center; justify-content: center}
+.social a {display: inline-flex; background: #f3f6fc}
+.social b {letter-spacing: -.07em; font-size: 23px; font-weight: 850; line-height: 1}
+.social .icon {height: 20px; width: 20px}
+.foot-end {padding-block: 17px; border-top: 1px solid var(--edge); color: var(--text)}
+.foot-end small, .foot-end a {font-size: 14px}
+.foot-end a {gap: 8px; font-weight: 600; min-height: 44px; white-space: nowrap}
+.foot-end .icon {height: 16px; width: 16px}
+
+/* Interior pages */
+.intro {
+  padding-block: clamp(68px,6.5vw,98px) clamp(54px,5.6vw,80px);
+  border-bottom: 1px solid var(--edge);
+  overflow: hidden;
+  background: linear-gradient(110deg,white 26%,#edf3ff);
+}
+.intro::before {inset: -70% -8% -65% 45%; z-index: -1; transform: skewY(-8deg); background-size: 18px 18px}
+.intro h1,.lost h1,.contact-section h1,.story h1 {margin: 21px 0}
+.intro p,.lost p,.story p,.contact-intro p, .person p {max-width: 35em; font-size: clamp(18px,1.45vw,21px); line-height: 1.57; text-wrap: pretty}
+.service-row,.person, .story, .contact-section {display: grid; grid-template-columns: 1fr 1.12fr; gap: 7%}
+.service-row {padding-block: 68px; border-bottom: 1px solid var(--edge); align-items: start}
+.service-title {display: flex; align-items: center; gap: 20px}
+.service-title h2, .person h2 {font-size: clamp(32px,3vw,45px); letter-spacing: -.045em}
+.service-row p, .steps p {text-wrap: pretty}
+.ticks {list-style: none; display: grid; gap: 10px; padding: 0; margin: 22px 0}
+.ticks li {display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 520}
+.ticks .icon {width: 18px; height: 18px; color: var(--blue); stroke-width: 2.3}
+.story,.contact-section {padding-block: var(--space)}
+.story {grid-template-columns: 1.28fr 1fr; align-items: center}
+.story h1 {font-size: clamp(44px,4.7vw,70px); text-wrap: initial}
+.story p + p {margin-top: 20px}
+.portrait {
+  display: grid; place-items: center; position: relative; isolation: isolate; overflow: hidden;
+  aspect-ratio: 1; background: linear-gradient(135deg,#f5f9ff,#d0e1ff);
+  border: 1px solid #dbe6ff; border-radius: 26px;
+}
+.portrait::before {inset: -15%}
+.portrait::after {content: ""; position: absolute; z-index: -1; inset: 24%; background: #ffffff8c; box-shadow: 0 0 0 46px #ffffff50,0 0 0 92px #ffffff3a,0 0 0 138px #ffffff2e; border-radius: 17%; transform: rotate(30deg)}
+.portrait img {width: 33%; filter: drop-shadow(0 18px 13px #0d41cc38)}
+.person {padding-block: 72px; align-items: center}
+.person h2 {margin-top: 16px}
+.person .work-links {margin-top: 16px}
+.steps {padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 42px 60px; counter-reset: steps}
+.steps li {counter-increment: steps; border-top: 1px solid var(--edge); padding-top: 26px}
+.steps li::before {content: counter(steps,decimal-leading-zero); font-size: 16px; color: var(--blue); font-weight: 680}
+.steps h3 {margin: 16px 0 10px; font-size: 26px}
+.lost {padding-block: 16vh}
+.page-contact main {background: linear-gradient(112deg,#fff 10%,#f1f6ff); border-bottom: 1px solid var(--edge)}
+.contact-section {grid-template-columns: 1fr 1fr; align-items: start; gap: 6%; padding-block: clamp(60px,6vw,92px)}
+.contact-intro {padding-top: 22px}
+.contact-intro h1 {font-size: clamp(44px,4.7vw,70px)}
+.contact-intro p {max-width: 24em}
+.contact-options {margin-top: 34px; max-width: 380px}
+.contact-options a {display: flex; align-items: center; gap: 17px; padding: 18px 0; border-top: 1px solid var(--edge)}
+.contact-options a > .icon {margin-left: auto}
+.contact-options a span {display: grid; place-items: center; background: #e9efff; color: var(--blue); width: 48px; height: 48px; border-radius: 14px}
+.contact-options a div {font-size: 14px; color: var(--text)}
+.contact-options strong {display: block; font-size: 20px; line-height: 1.4; font-weight: 660; letter-spacing: -.024em; color: var(--ink)}
+#brief {background: white; border: 1px solid #dce4f3; border-radius: 22px; padding: clamp(28px,3vw,48px); box-shadow: 0 15px 48px #22396a0d}
+#brief h2 {margin-bottom: 25px; font-size: clamp(30px,2.6vw,38px)}
+.field {margin-bottom: 19px}
+label {display: block; color: var(--ink); font-size: 15px; margin-bottom: 7px; font-weight: 620; letter-spacing: -.012em}
+input, select, textarea {display: block; width: 100%; border: 1px solid #bbc6d8; background: white; color: var(--ink); border-radius: 9px; padding: 12px 15px; line-height: 1.5; font-size: 16px; font-weight: 430; transition: border-color var(--ease)}
+input::placeholder,textarea::placeholder,select:invalid {color: #606d82; opacity: 1}
+input:focus,select:focus,textarea:focus {outline: 3px solid #dfebff; border-color: var(--blue)}
+input:user-invalid, textarea:user-invalid, select:user-invalid {border-color: #ba2c44}
+textarea {resize: vertical; min-height: 114px}
+#brief .btn {width: 100%; padding-inline: 12px}
+#brief small, .form-status {display: block; margin-top: 12px; color: var(--text); text-align: center; font-size: 14px}
+.form-status:empty {display: none}
+
+@media (hover:hover) {
+  nav a:hover,.text-link:hover, .foot-end a:hover,.social a:hover,summary:hover,.contact-options a:hover {color: var(--blue)}
+  .btn.dark:hover {background: #203250}
+  .btn.blue:hover {background: var(--deep); box-shadow: 0 6px 22px #1644e02c}
+  .btn.white:hover {background: #f0f5ff}
+  .filters button:not([aria-pressed="true"]):hover,.btn.line:hover {color: var(--blue); border-color: #8caffe; background: #f6f9ff}
+  .text-link:hover .icon, .btn:not(.line,.whatsapp,button):hover .icon, .service-card:hover .corner {transform: translate(3px,-3px)}
+  .hero .btn.line:hover .icon {transform: translateY(3px)}
+  .service-card:hover {border-color: #bacfff; transform: translateY(-4px); box-shadow: 0 12px 28px #344f9920}
+  .work-links .text-link:hover, .service-card:hover .corner {color: var(--deep)}
+  .banner-actions a:not(.btn):hover {text-decoration: underline}
+}
+
+/* Responsive layouts */
+@media(max-width: 1130px) {
+  :root {--gutter: 5%; --head: 80px}
+  nav {gap: 25px}
+  .stack-inner {gap: 3.2vw; min-height: 102px}
+  .stack-h {font-size: 11px; padding-right: 3vw}
+  .stack li {gap: 6px}
+  .hero h1 {font-size: 5.85vw}
+  .hero-inner {min-height: 490px}
+  .hero-text {padding: 66px 0 72px}
+  .hero p {max-width: 24em}
+  .service-cards {gap: 15px}
+  .service-card h3 {font-size: 23px}
+  .service-title {align-items: flex-start; flex-direction: column}
+}
+@media(max-width: 960px) {
+  :root {--space: 68px}
+  nav {gap: 20px}
+  .top {gap: 12px}
+  .stack-h {display: none}
+  .stack-inner {min-height: 92px}
+  .hero-text {padding-block: 58px 66px}
+  .hero-actions {gap: 11px; margin-top: 30px}
+  .hero-actions .btn {font-size: 15px; gap: 9px; padding-inline: 17px; min-height: 52px}
+  .hero p {max-width: 21em; margin-top: 20px}
+  .service-card {padding: 20px}
+  .service-card h3 {font-size: 21px; margin-top: 24px}
+  .service-card p {font-size: 15px}
+  .faq {grid-template-columns: 1fr 1.6fr; gap: 5%}
+  .foot-main {flex-wrap: wrap; justify-content: space-between}
+  .foot-main nav {order: 3; width: 100%; justify-content: flex-start; gap: 34px}
+  .contact-section {gap: 4%; grid-template-columns: .9fr 1.1fr}
+}
+@media(max-width: 880px) {
+  :root {--head: 73px}
+  .brand img {width: 38px}
+  .brand span {font-size: 25px}
+  .brand small {font-size: 11px}
+  .site-head .top {flex-wrap: wrap}
+  .site-head nav {order: 3; justify-content: center; width: 100%; gap: 19px}
+  .head-actions {gap: 12px}
+  .js .site-head nav {display: none; position: absolute; inset: 100% 0 auto; border-block: 1px solid var(--edge); background: white; padding: 12px var(--gutter) 20px; box-shadow: 0 18px 32px #0f234415}
+  .js .expanded nav {display: grid; justify-content: stretch; gap: 0}
+  .js .site-head nav a {min-height: 50px; font-size: 17px}
+  .js .site-head nav [aria-current]::after {display:none}
+  .js .menu-switch {display: flex; margin-right: -6px}
+  .menu-switch .icon {width: 26px; height: 26px}
+  .menu-switch[aria-expanded="false"] .icon:last-child, .menu-switch[aria-expanded="true"] .icon:first-child {display:none}
+  .btn.whatsapp {padding: 10px 16px; min-height: 44px}
+  .hero-inner {min-height: 446px}
+  .hero .eyebrow {font-size: 11px}
+  .hero p {font-size: 17px; line-height: 1.55}
+  .hero-actions .btn {padding: 13px 14px; gap: 6px}
+  .hero-actions .icon {width: 20px; height: 20px}
+  .service-cards {grid-template-columns: 1fr}
+  .service-card {position: relative; padding: 26px 54px 26px 105px}
+  .service-card .service-icon {position: absolute; left: 25px; top: 26px}
+  .corner {position: absolute; right: 23px; top: 25px}
+  .service-card h3 {margin: 0 0 9px; font-size: 24px}
+  .service-card p {font-size: 16px}
+  .faq {display: block}
+  .projects {column-gap: 22px}
+  .stack li {font-size: 16px}
+  .work-links {column-gap: 16px}
+  .work-info p {font-size: 16px}
+  .story {gap: 5%}
+  .person, .service-row {grid-template-columns: .82fr 1.18fr}
+  .contact-intro h1 {font-size: 40px}
+  .contact-intro p {font-size: 17px}
+  #brief {padding: 26px}
+  #brief .btn {font-size: 15px}
+}
+@media(max-width: 760px) {
+  :root {--gutter: 6%; --head: 71px; --space: 60px}
+  .wrap {max-width: 590px}
+  .top,.foot-main,.foot-end {max-width: none}
+  .eyebrow, .hero .eyebrow {font-size: 11px; letter-spacing: .12em; gap: 10px}
+  .slashes {width: 3px; height: 12px}
+  h1 {font-size: clamp(42px,8.5vw,58px)}
+  h2 {font-size: clamp(34px,7vw,44px)}
+  p {font-size: 16px}
+  .hero {background: radial-gradient(ellipse 90% 60% at 65% 100%,#ecf4ff,transparent 95%),linear-gradient(#fff 50%,#f9fcff)}
+  .hero-inner {display: flex; flex-direction: column; min-height: 0; width: 100%; max-width: 100%}
+  .hero-text {display: flex; flex-direction: column; align-items: center; padding: 56px 0 0; text-align: center; width: 92%}
+  .hero h1 {font-size: min(10.7vw,66px); margin-top: 20px; line-height: 1.065; letter-spacing: -.058em}
+  .hero p {max-width: 26em; width: 95%; font-size: clamp(16px,3.3vw,18px); line-height: 1.55; text-wrap: balance; margin-top: 19px}
+  .hero-actions {justify-content: center; margin-top: 26px; gap: 12px}
+  .hero-actions .btn {padding: 14px 20px; min-height: 51px; gap: 9px}
+  .hero-art {position: relative; width: min(81%,385px); transform: none; margin: 18px auto 23px}
+  .hero-art .layers {width: 100%; inset: 0}
+  .blueprint {inset: -2% -19% 0}
+  .hero-art::before {inset: -17% -45% -18%; background-size: 17px 17px}
+  .stack-inner {padding-block: 29px; max-width: 515px; width: 94%}
+  .stack ul {display: grid; grid-template-columns: repeat(3,1fr); row-gap: 22px; justify-items: center}
+  .stack li {font-size: clamp(15px,3.6vw,18px)}
+  .section-head {margin-bottom: 28px; gap: 14px; align-items: flex-end}
+  .section-head h2 {margin-top: 12px}
+  .section-head .text-link {min-height: 40px; font-size: 14px; gap: 2px}
+  .section-head .icon {width: 18px; height: 18px}
+  .hero-text + .hero-art .blueprint {opacity: .8}
+  .projects {grid-template-columns: 1fr; row-gap: 36px}
+  .work-info {padding: 20px 0 0}
+  .work-info h3 {font-size: 26px}
+  .work-links {gap: 6px 20px}
+  .work-links .text-link {gap: 5px}
+  .gallery {padding-top: 28px}
+  .filters {gap: 7px; margin-bottom: 26px}
+  .filters button {font-size: 14px; padding-inline: 15px}
+  summary {font-size: 17px; padding-block: 19px; gap: 14px}
+  details p {margin: -3px 10px 22px 0}
+  .banner {flex-direction: column; align-items: flex-start; padding-block: 52px; gap: 26px}
+  .banner-actions {margin-right: 0; display: flex; align-items: center; gap: 10px 24px; flex-wrap: wrap}
+  .banner-actions .btn {min-width: 0; padding: 12px 20px; min-height: 50px}
+  .end-cta::after {top: 24%; right: -24%; width: 77vw}
+  .end-cta::before {display: none}
+  .foot-main {padding: 34px 0 20px}
+  .foot-main nav {justify-content: space-between; max-width: 460px; gap: 10px; flex-wrap: wrap}
+  .foot-end {padding: 12px 0}
+  .foot-end a, .foot-end small {font-size: 12px}
+  .intro {padding-block: 48px 42px}
+  .intro::before {inset: -40% -90% -40% 50%}
+  .intro h1,.story h1, .contact-intro h1 {margin: 16px 0}
+  .intro p,.lost p,.story p,.person p {font-size: 17px}
+  .service-row,.story,.person,.contact-section {grid-template-columns: 1fr; gap: 24px}
+  .service-row {padding-block: 40px}
+  .service-title {flex-direction: row; align-items: center; gap: 14px}
+  .service-title .service-icon {width: 47px; height: 47px; border-radius: 13px}
+  .service-title .icon {width: 24px; height: 24px}
+  .service-title h2 {font-size: 29px}
+  .ticks {margin: 15px 0 10px}
+  .story {padding-block: 46px; gap: 32px}
+  .story h1 {font-size: clamp(40px,9vw,56px)}
+  .portrait {aspect-ratio: 1.5; border-radius: 19px}
+  .portrait img {width: 25%}
+  .portrait::after {inset: 20% 30%}
+  .person {padding-block: 45px; gap: 16px}
+  .person .work-links {margin-top: 10px}
+  .steps {grid-template-columns: 1fr; gap: 28px}
+  .steps li {padding-top: 19px}
+  .steps h3 {font-size: 23px; margin: 10px 0}
+  .contact-section {padding-block: 46px 58px}
+  .contact-intro {padding-top: 0}
+  .contact-intro h1 {font-size: clamp(42px,9.6vw,58px)}
+  .contact-options {margin-top: 24px; max-width: none}
+  .contact-options a {padding-block: 14px}
+  .contact-options strong {font-size: 18px}
+  .contact-options a span {width: 44px; height: 44px}
+  #brief {padding: 26px}
+  .lost .hero-actions {justify-content: flex-start}
+}
+@media(max-width: 520px) {
+  :root {--head: 68px; --space: 52px; --radius: 15px}
+  .top {width: 90%}
+  .brand {gap: 7px}
+  .brand img {width: 33px}
+  .brand span {font-size: 23px}
+  .brand small {font-size: 10px; margin-top: 2px}
+  .head-actions {gap: 8px}
+  .btn.whatsapp {min-height: 44px; padding: 10px 14px; font-size: 14px; gap: 7px; border-radius: 10px}
+  .whatsapp .icon {width: 17px; height: 17px}
+  .hero-text {padding-top: 46px}
+  .hero h1 {font-size: 11vw}
+  .hero-actions {flex-wrap: nowrap; width: 96%; gap: 10px}
+  .hero-actions .btn {padding-inline: 6px; flex: 1; max-width: 185px; min-height: 50px; gap: 7px; font-size: clamp(14px,3.65vw,16px)}
+  .hero p {text-wrap: pretty}
+  .hero-art {width: 85%; margin: 19px auto 16px}
+  .hero .eyebrow {font-size: 10px}
+  .tech-postgresql span {font-size: .87em}
+  .stack li {gap: 4px}
+  .stack .icon {width: 1.31em; height: 1.31em}
+  .section-head:has(>a) {flex-wrap: wrap; align-items: flex-start; column-gap: 12px}
+  .block:has(> .section-head a) {display: flex; flex-direction: column}
+  .block > .section-head:has(a) {display: contents}
+  .block > .section-head:has(a) > div {margin-bottom: 26px}
+  .section-head .text-link {order: 3; align-self: flex-start; gap: 6px; font-size: 16px; min-height: 44px; margin-top: 17px}
+  .service-card {padding: 22px}
+  .service-card .service-icon,.corner {position: static}
+  .service-card .service-icon {width: 47px; height: 47px; border-radius: 13px}
+  .service-card .service-icon .icon {width: 24px; height: 24px}
+  .service-card h3 {margin-top: 22px; font-size: 23px}
+  .service-card p {font-size: 16px}
+  .banner-actions {display: grid; gap: 9px}
+  .foot-main nav a {font-size: 14px}
+  .social {gap: 0}
+  .social a {background: none}
+  .foot-end small {max-width: 175px; line-height: 1.5}
+  .foot-end a {gap: 5px}
+  #brief {padding: 23px 19px; border-radius: 17px}
+  #brief .btn {gap: 8px; font-size: 15px; min-height: 52px; padding-inline: 8px}
+  #brief small {font-size: 13px}
+}
+@media(max-width: 370px) {
+  .whatsapp span {display: none}
+  .btn.whatsapp {width: 44px; padding-inline: 0}
+  .whatsapp .icon {width: 20px; height: 20px}
+  .hero-actions .btn {font-size: 13px; gap: 4px}
+  .hero-actions .icon {width: 17px; height: 17px}
+  .hero p {font-size: 15.5px}
+  .stack li {font-size: 13.5px}
+  .foot-main {gap: 10px}
+  .foot-main nav {gap: 7px}
+  .foot-main nav a {font-size: 13px}
+  .work-links .text-link {font-size: 14px}
+  .site-head nav {flex-wrap: wrap}
+  .contact-intro h1,.story h1 {font-size: 36px}
+  .service-title h2 {font-size: 26px}
+  #brief .btn {font-size: 14px; gap: 6px}
+  #brief .icon:last-child {display: none}
+}
+@media(prefers-reduced-motion: reduce) {
+  :root {scroll-behavior: auto}
+  *, *::before, *::after {transition: none !important; animation: none !important}
+}
