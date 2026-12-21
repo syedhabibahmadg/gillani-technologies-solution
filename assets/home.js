@@ -163,14 +163,12 @@
     });
   }
 
-  const posters=all('.poster');
   let requested=false;
   function update(){
     requested=false;
     const h=innerHeight;
     const positions=stages.map(li=>li.getBoundingClientRect().top+16);
     const box=timeline.getBoundingClientRect();
-    const distances=posters.map(p=>p.getBoundingClientRect());
     if(box.bottom>0 && box.top<h){
       const cursor=h*.48;
       activate(Math.max(0,positions.filter(top=>top<=cursor).length-1));
@@ -178,10 +176,6 @@
     }
     const frozen=quiet();
     if(!frozen && scrollY<h) scene.style.setProperty('--pan',Math.min(32,scrollY*.056)+'px');
-    posters.forEach((p,i)=>{
-      const r=distances[i];
-      if(r.bottom>=0 && r.top<=h)p.style.setProperty('--drift',frozen?0:(clamp((h-r.top)/(h+r.height))-.5)*Math.min(65,r.height*.15));
-    });
   }
   function request(){if(!requested){requested=true;requestAnimationFrame(update)}}
   addEventListener('scroll',request,{passive:true});
