@@ -21,94 +21,48 @@
       document.startViewTransition(()=>toggle.click());
     },true);
   }
-  // Each subject has a different print made from a single family of contours.
-  const plate = $('.plate');
-  const matrix = $('.prints');
-  const fields = all('.field');
-  const {PI, sin, cos} = Math;
-  function contours(index) {
-    const points = [];
-    for (let row=0;row<36;row++) {
-      const u=row/35;
-      const line=[];
-      for (let j=0;j<=96;j++) {
-        const t=j/96*PI*2;
-        let angle=0,x,y;
-        if(index===0){
-          // A fanshape made of interleaved ellipses.
-          angle=u*PI;
-          x=165*cos(t); y=83*sin(t);
-        } else if(index===1) {
-          angle=(u-.5)*1.45-.32;
-          x=85*Math.sign(cos(t))*Math.pow(Math.abs(cos(t)),.44);
-          y=146*Math.sign(sin(t))*Math.pow(Math.abs(sin(t)),.44);
-        } else if(index===2) {
-          const r=118+48*cos(4*t+.78*u*PI);
-          x=r*cos(t); y=r*sin(t);
-        } else {
-          angle=PI/4+u*PI/2;
-          const r=(70+54*u)/Math.max(Math.abs(cos(t)),Math.abs(sin(t)));
-          x=r*cos(t); y=r*sin(t);
-        }
-        line.push(210+x*cos(angle)-y*sin(angle),210+x*sin(angle)+y*cos(angle));
-      }
-      points.push(line);
-    }
-    return points;
-  }
-  const series=fields.map((_,index)=>contours(index));
-  const paths=series[0].map(()=>{
-    const path=document.createElementNS(svgNS,'path');
-    matrix.append(path);
-    return path;
-  });
-  function draw(data) {
-    data.forEach((line,i)=>{
-      let d='';
-      for(let j=0;j<line.length;j+=2) d+=(j?'L':'M')+line[j].toFixed(1)+' '+line[j+1].toFixed(1);
-      paths[i].setAttribute('d',d+'Z');
+  // A service is always selected. The shortcuts above the portfolio and the
+  // keyboard-accessible tab list share the same four panels and planner links.
+  const tabs = all('#services [role="tab"]');
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  function selectService(index) {
+    if (index < 0 || index >= tabs.length) return;
+    tabs.forEach((tab,i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected',String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[i].hidden = !active;
     });
   }
-  let current=series[0], pending;
-  draw(current);
-  function changePrint(index) {
-    cancelAnimationFrame(pending);
-    const start=current, finish=series[index], began=performance.now();
-    plate.dataset.kind=fields[index].dataset.field;
-    $('.plate-id').textContent='FIG. 0'+(index+1);
-    $('.plate-title').textContent=fields[index].querySelector('button').childNodes[1].textContent;
-    function tween(time){
-      const t=quiet()?1:clamp((time-began)/680);
-      const k=1-Math.pow(1-t,4);
-      current=t===1 ? finish : start.map((line,i)=>line.map((v,j)=>v+(finish[i][j]-v)*k));
-      draw(current);
-      if(t<1) pending=requestAnimationFrame(tween);
-    }
-    tween(began);
-  }
+  tabs.forEach((tab,index) => {
+    tab.addEventListener('click',() => selectService(index));
+    tab.addEventListener('keydown',e => {
+      const rows = matchMedia('(max-width: 740px)').matches;
+      let target;
+      switch(e.key) {
+        case 'ArrowRight': target = index + 1; break;
+        case 'ArrowLeft': target = index - 1; break;
+        case 'ArrowDown': if (!rows) return; target = index + 2; break;
+        case 'ArrowUp': if (!rows) return; target = index - 2; break;
+        case 'Home': target = 0; break;
+        case 'End': target = tabs.length - 1; break;
+        default: return;
+      }
+      e.preventDefault();
+      target = (target + tabs.length) % tabs.length;
+      selectService(target);
+      tabs[target].focus({preventScroll:true});
+    });
+  });
+  all('[data-jump]').forEach(link => link.addEventListener('click',() => {
+    selectService(tabs.findIndex(tab => tab.dataset.service === link.dataset.jump));
+  }));
 
+  const {PI} = Math;
   const show=(row,active)=>{
     row.querySelector('h3 button').setAttribute('aria-expanded',String(active));
     row.querySelector('.expansion').inert=!active;
   };
-  function choose(row) {
-    const index=fields.indexOf(row);
-    if(index<0)return;
-    const prev=fields.find(f=>!f.querySelector('.expansion').inert);
-    if(row===prev)return;
-    fields.forEach(f=>show(f,f===row));
-    changePrint(index);
-  }
-  fields.forEach(row=>{
-    const btn=row.querySelector('h3 button');
-    btn.addEventListener('click',()=>{
-      if(btn.getAttribute('aria-expanded')==='true')show(row,false);
-      else choose(row);
-    });
-  });
-  all('[data-jump]').forEach(link=>link.addEventListener('click',()=>{
-    choose(fields.find(f=>f.dataset.field===link.dataset.jump));
-  }));
   all('.question').forEach(row=>{
     row.querySelector('button').addEventListener('click',()=>show(row,row.querySelector('.expansion').inert));
   });
