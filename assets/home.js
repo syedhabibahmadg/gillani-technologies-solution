@@ -5,11 +5,22 @@
   const all = selector => Array.from(document.querySelectorAll(selector));
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const quiet = () => reduce.matches || root.classList.contains('still');
+  const quiet = () => reduce.matches;
   const clamp = v => Math.max(0, Math.min(1, v));
   const svgNS = 'http://www.w3.org/2000/svg';
-  $('#year').textContent = new Date().getFullYear();
 
+  // Keep the shared site toggle and reveal the new theme from its icon.
+  const toggle=$('.theme-switch');
+  if(document.startViewTransition){
+    toggle.addEventListener('click',event=>{
+      if(reduce.matches||!event.isTrusted)return;
+      event.stopImmediatePropagation();
+      const r=toggle.getBoundingClientRect();
+      root.style.setProperty('--cx',r.left+r.width/2+'px');
+      root.style.setProperty('--cy',r.top+r.height/2+'px');
+      document.startViewTransition(()=>toggle.click());
+    },true);
+  }
   // Each subject has a different print made from a single family of contours.
   const plate = $('.plate');
   const matrix = $('.prints');
@@ -102,16 +113,6 @@
     row.querySelector('button').addEventListener('click',()=>show(row,row.querySelector('.expansion').inert));
   });
 
-  // Closing flourish. The paths stay fixed relative to one another during the scroll.
-  const flourish=$('.flourish');
-  for(let i=0;i<46;i++){
-    const p=document.createElementNS(svgNS,'ellipse');
-    p.setAttribute('cx','300');p.setAttribute('cy','260');
-    p.setAttribute('rx','268');p.setAttribute('ry',String(64+i*1.65));
-    p.setAttribute('transform','rotate('+(i*3.9-28)+' 300 260)');
-    flourish.append(p);
-  }
-
   // Morph a single set of dots through four process drawings.
   const plot=$('.plot canvas'),ctx=plot.getContext('2d');
   const stages=all('.stages li'),timeline=$('.stages');
@@ -131,11 +132,11 @@
   function paintPlot(coords) {
     if(!ctx)return;
     ctx.clearRect(0,0,480,280);
-    ctx.fillStyle='#504b42';
+    ctx.fillStyle='#304b79';
     for(let x=8;x<480;x+=16)for(let y=12;y<280;y+=16){
       ctx.beginPath(); ctx.arc(x,y,1.1,0,2*PI); ctx.fill();
     }
-    ctx.fillStyle='#f67b58';
+    ctx.fillStyle='#82b3ff';
     for (const p of coords){ctx.beginPath();ctx.arc(p.x,p.y,3.25,0,2*PI);ctx.fill()}
   }
   function fitPlot(){
@@ -185,7 +186,7 @@
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
       if(!movie.src){
-        movie.poster='assets/reel-cover.jpg';
+        movie.poster='assets/reel-cover.jpg?v=5';
         movie.src=trigger.href;
       }
       reel.showModal();
@@ -208,26 +209,14 @@
     });
   }
 
-  const chapterLinks=all('#mast nav a[href^="#"]').map(link=>[link,$(link.hash)]);
   const posters=all('.poster');
-  const bar=$('#mast'), progress=$('.reading-line'),contact=$('#contact');
   let requested=false;
   function update(){
     requested=false;
-    const h=innerHeight, marker=Math.max(bar.offsetHeight+36,h*.39);
+    const h=innerHeight;
     const positions=stages.map(li=>li.getBoundingClientRect().top+16);
-    const box=timeline.getBoundingClientRect(), end=contact.getBoundingClientRect();
-    const max=root.scrollHeight-h;
-    const chapter=chapterLinks.find(([,el])=>{
-      const r=el.getBoundingClientRect();
-      return r.top<=marker && r.bottom>marker;
-    });
+    const box=timeline.getBoundingClientRect();
     const distances=posters.map(p=>p.getBoundingClientRect());
-    progress.style.setProperty('--read',clamp(scrollY/Math.max(1,max)));
-    for(const [link] of chapterLinks){
-      if(link===chapter?.[0]) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
     if(box.bottom>0 && box.top<h){
       const cursor=h*.48;
       activate(Math.max(0,positions.filter(top=>top<=cursor).length-1));
@@ -239,7 +228,6 @@
       const r=distances[i];
       if(r.bottom>=0 && r.top<=h)p.style.setProperty('--drift',frozen?0:(clamp((h-r.top)/(h+r.height))-.5)*Math.min(65,r.height*.15));
     });
-    if(end.top<h && end.bottom>0)flourish.style.setProperty('--curl',frozen?0:clamp((h-end.top)/(h+end.height))*55);
   }
   function request(){if(!requested){requested=true;requestAnimationFrame(update)}}
   addEventListener('scroll',request,{passive:true});
