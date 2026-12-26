@@ -130,7 +130,10 @@
     }
   },{rootMargin:'0px 0px -4% 0px'});
   root.classList.add('watch');
-  all('[data-reveal]').forEach(node=>reveal.observe(node));
+  all('.tools-list,.service-choices,.answers,.banner').forEach(group=>{
+    Array.from(group.children).forEach((child,i)=>child.style.setProperty('--order',Math.min(i,8)));
+  });
+  all('[data-reveal],main > section h2,.review-grid,.banner').forEach(node=>reveal.observe(node));
   // The film has no sound. The adjacent description covers both demonstrations.
   const scene=$('.cinema');
   const trigger=$('#watch-reel');
@@ -176,7 +179,11 @@
       timeline.style.setProperty('--progress',clamp((cursor-positions[0])/(box.height-36)));
     }
     const frozen=quiet();
-    if(!frozen && scrollY<h) scene.style.setProperty('--pan',Math.min(32,scrollY*.056)+'px');
+    if(!frozen && scrollY<=h){
+      const travel=clamp(scrollY/h);
+      scene.style.setProperty('--lift',-42*travel+'px');
+      scene.style.setProperty('--zoom',1+travel*.12);
+    }
   }
   function request(){if(!requested){requested=true;requestAnimationFrame(update)}}
   addEventListener('scroll',request,{passive:true});
@@ -213,11 +220,18 @@
     start=0;
     show();
   }));
+  const grid=document.querySelector('.review-grid');
+  function slide(distance){
+    grid.style.setProperty('--direction',distance+'px');
+    grid.style.setProperty('--rise','0px');
+  }
   document.getElementById('review-prev').onclick=()=>{
+    slide(-36);
     start=start===0?filtered.length-1:start-size();
     show();
   };
   document.getElementById('review-next').onclick=()=>{
+    slide(36);
     start=start+size()>=filtered.length?0:start+size();
     show();
   };
