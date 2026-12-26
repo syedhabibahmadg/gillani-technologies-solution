@@ -602,3 +602,17 @@ textarea {resize: vertical; min-height: 114px}
 @media(max-width:540px){
   .foot-main nav{grid-template-columns:repeat(3,1fr);gap:2px 8px}
 }
+
+.site-head nav a[href="courses.html"]{font-weight:720;color:var(--deep)}
+.games-heading{display:none}
+.gallery:has([data-filter="games"][aria-pressed=true]) .games-heading{display:block;margin:0 0 28px}
+.paper-cover{background:#332033}
+.paper-cover img{height:100%;width:100%;object-fit:contain;position:absolute}
+.location-link,.footer-location{color:var(--deep);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.footer-location{font-size:15px;margin-bottom:12px}
+#location{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%;padding-block:var(--space);border-top:1px solid var(--edge)}
+#location h2{margin:18px 0}
+#location p{margin-bottom:23px}
+#location a{min-height:48px;margin:0 14px 8px 0}
+#location iframe{border:1px solid var(--edge);border-radius:var(--radius);width:100%;height:380px;background:var(--light)}
+@media(max-width:760px){#location{grid-template-columns:100%;gap:20px}#location iframe{height:315px}}
