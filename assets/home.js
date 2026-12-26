@@ -181,8 +181,8 @@
     const frozen=quiet();
     if(!frozen && scrollY<=h){
       const travel=clamp(scrollY/h);
-      scene.style.setProperty('--lift',-42*travel+'px');
-      scene.style.setProperty('--zoom',1+travel*.12);
+      scene.style.setProperty('--lift',-72*travel+'px');
+      scene.style.setProperty('--zoom',1+travel*.21);
     }
   }
   function request(){if(!requested){requested=true;requestAnimationFrame(update)}}
