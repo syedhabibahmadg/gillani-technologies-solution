@@ -240,21 +240,47 @@
   tools.hidden=false;
 })();
 
-// Manual previews keep the headline stable while visitors browse projects.
+// Keep the still image until a decoded frame is ready.
 (() => {
-  const hero = document.querySelector('#studio .cinema');
-  const labels = hero.querySelectorAll('.feature-label > div');
-  const photos = hero.querySelectorAll('.feature-images img');
-  let current = 0;
-  hero.querySelectorAll('[data-step]').forEach(button => {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const step = Number(button.dataset.step);
-      current = (current + step + labels.length) % labels.length;
-      hero.style.setProperty('--slide-from', step * 7 + '%');
-      labels.forEach((label,i) => label.hidden = i !== current);
-      photos.forEach((photo,i) => photo.hidden = i + 1 !== current);
-      hero.classList.toggle('has-preview', current !== 0);
+  const media = document.querySelector('.studio-media');
+  const video = media.querySelector('video');
+  const toggle = document.querySelector('.motion-toggle');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false, paused = false;
+  function syncFilm(){
+    if(reduced.matches || navigator.connection?.saveData){
+      video.pause();
+      toggle.hidden = true;
+      media.classList.remove('playing');
+      return;
+    }
+    if(paused) toggle.hidden = false;
+    if(!visible || document.hidden || paused){
+      video.pause();
+      return;
+    }
+    if(!video.src) video.src = 'assets/studio-motion.mp4';
+    video.play().catch(error => {
+      if(error.name === 'NotAllowedError') setPaused(true);
     });
+  }
+  function setPaused(value){
+    paused = value;
+    toggle.hidden = false;
+    toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' background video');
+    toggle.querySelector('path').setAttribute('d', paused ? 'M5 2l11 7-11 7z' : 'M4 3h3v12H4zm7 0h3v12h-3z');
+  }
+  toggle.addEventListener('click', () => { setPaused(!paused); syncFilm(); });
+  video.addEventListener('playing', () => {
+    if(video.paused) return;
+    media.classList.add('playing');
+    toggle.hidden = false;
   });
+  video.addEventListener('error', () => { toggle.hidden = true; media.classList.remove('playing'); });
+  reduced.addEventListener('change', syncFilm);
+  document.addEventListener('visibilitychange', syncFilm);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncFilm();
+  }).observe(media);
 })();
