@@ -603,7 +603,6 @@ textarea {resize: vertical; min-height: 114px}
   .foot-main nav{grid-template-columns:repeat(3,1fr);gap:2px 8px}
 }
 
-.site-head nav a[href="courses.html"]{font-weight:720;color:var(--deep)}
 .games-heading{display:none}
 .gallery:has([data-filter="games"][aria-pressed=true]) .games-heading{display:block;margin:0 0 28px}
 .paper-cover{background:#332033}
