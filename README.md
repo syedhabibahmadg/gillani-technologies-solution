@@ -6,13 +6,15 @@
 
 ## Website
 
-Five static pages introduce the studio, services, and public software projects. GitHub Pages serves the root of the `main` branch. No package installation or build step is needed.
+Six static pages introduce the studio, services, and public software projects. GitHub Pages serves the root of the `main` branch. No package installation or build step is needed.
 
 | File | Content |
 | --- | --- |
 | `index.html` | Home, technologies, featured projects and FAQs |
 | `services.html` | Service descriptions and links to the enquiry form |
-| `work.html` | Filterable portfolio with demo and source links |
+| `work.html` | Filterable portfolio with walkthroughs, research and two playable games |
+| `careers.html` | Areas of interest and WhatsApp introductions for future opportunities |
+| `assets/arcade.js` | Ion Drift and Prism Relay browser games |
 | `about.html` | Studio, developer and process |
 | `contact.html` | Click to call, save a vCard, or prepare a WhatsApp message |
 | `404.html` | Recovery links for missing pages |

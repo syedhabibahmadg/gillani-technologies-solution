@@ -67,18 +67,30 @@
     const buttons = [...filters.querySelectorAll('button')];
     const matches = document.getElementById('matches');
     filters.hidden = false;
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        let count = 0;
-        for (const project of projects) {
-          project.hidden = filter !== 'all' && !project.dataset.category.split(' ').includes(filter);
-          if (!project.hidden) count++;
-        }
-        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-        matches.textContent = count + (count === 1 ? ' project' : ' projects') + ' shown';
-      });
+    function select(button) {
+      const filter = button.dataset.filter;
+      let count = 0;
+      for (const project of projects) {
+        project.hidden = filter !== 'all' && !project.dataset.category.split(' ').includes(filter);
+        if (!project.hidden) count++;
+      }
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+      matches.textContent = count + (count === 1 ? ' project' : ' projects') + ' shown';
     }
+    function restoreFilter() {
+      const match = buttons.find(item => item.dataset.filter === location.hash.slice(1));
+      select(match || buttons[0]);
+      if (match) filters.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    for (const button of buttons) button.addEventListener('click', () => {
+      select(button);
+      if (location.protocol !== 'file:') {
+        const key = button.dataset.filter;
+        history.replaceState(null,'',location.pathname + location.search + (key === 'all' ? '' : '#' + key));
+      }
+    });
+    restoreFilter();
+    window.addEventListener('hashchange',restoreFilter);
   }
 
   const brief = document.getElementById('brief');

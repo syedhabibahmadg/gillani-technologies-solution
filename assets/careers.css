@@ -1,0 +1,36 @@
+.talent .wrap,.candidate{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.talent img{height:100%;max-height:490px;min-height:375px;width:100%;object-fit:cover;object-position:90% 50%;border-radius:var(--radius)}
+.talent h1{max-width:13ch;letter-spacing:-.062em}
+.join-links{display:flex;gap:12px 25px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.join-links a.text-link,.candidate .text-link{min-height:44px;color:var(--deep)}
+.paths h2,.candidate h2{margin:16px 0}
+.path-grid{display:grid;grid-template-columns:repeat(2,1fr);margin-top:38px;border-top:1px solid var(--edge);column-gap:5%}
+.path-grid a{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--edge);padding:30px 0}
+.path-grid a>svg:first-child{color:var(--deep);width:31px;height:31px;align-self:flex-start;margin-top:2px}
+.path-grid a>svg:last-child{margin-left:auto}
+.path-grid strong,.path-grid small{display:block}
+.path-grid strong{font-size:clamp(20px,2vw,27px);letter-spacing:-.04em;line-height:1.25}
+.path-grid small{margin-top:8px;color:var(--text);font-size:16px}
+.path-grid a:hover{color:var(--deep)}
+#introduce{background:var(--light);border-block:1px solid var(--edge)}
+.candidate{align-items:start;grid-template-columns:.9fr 1.1fr}
+.candidate>div p{max-width:43ch;margin:18px 0}
+#application{background:var(--panel);padding:clamp(20px,3vw,42px);border:1px solid var(--edge);border-radius:var(--radius)}
+#application label{display:block;font-weight:600;margin-bottom:6px}
+#application label span{font-weight:400;color:var(--text)}
+#application p{margin-top:14px;font-size:14px}
+#application .btn{width:100%;padding-inline:10px;font-size:clamp(14px,3.5vw,16px)}
+@media(max-width:900px){.talent .wrap,.candidate{gap:32px}.path-grid a{gap:12px}}
+@media(max-width:760px){
+  .talent .wrap,.candidate,.path-grid{grid-template-columns:100%}
+  .talent h1{font-size:clamp(39px,10vw,56px)}
+  .talent img{height:auto;min-height:0;aspect-ratio:1.6}
+  .join-links{gap:10px 16px;margin-top:21px}
+  .join-links a{font-size:14px;gap:6px}
+  .join-links .btn{min-height:48px;padding:11px 14px}
+  .path-grid{margin-top:25px}
+  .path-grid a{padding:22px 0}
+  .path-grid a>svg:first-child{width:25px;height:25px}
+  .path-grid small{font-size:15px}
+  .candidate h2{font-size:clamp(31px,7.5vw,42px)}
+}

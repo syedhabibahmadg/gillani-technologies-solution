@@ -1,0 +1,60 @@
+.gallery .projects{gap:36px 30px}
+.gallery .project{border:1px solid var(--edge);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+.gallery .project-visual .cover,.gallery .open-cover{border-radius:0}
+.gallery .open-cover:focus-visible{outline-offset:-4px}
+.gallery .work-info{padding:clamp(20px,2.1vw,32px)}
+.gallery .work-info p{margin-bottom:24px;max-width:60ch}
+.gallery .work-links{border-top:1px solid var(--edge);padding-top:13px;margin-bottom:-10px;justify-content:space-between}
+.gallery .work-links>*{min-height:44px}
+.gallery .work-links button.text-link{color:var(--deep)}
+.gallery .cover>img.showcase{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery .cover .example-tag{position:absolute;bottom:5%;left:4%;font-size:clamp(11px,2.35cqw,14px);line-height:1.4;color:#fff;background:#071326e6;padding:5px 10px;border-radius:6px;font-weight:560}
+.gallery .cover.ion{background:#1d1e5f}
+.gallery .cover.circuit{background:#071939}
+.game-cover .game-title{position:absolute;top:12%;left:6%;color:#fff;font-size:8.4cqw;letter-spacing:-.06em;line-height:.97;font-weight:770;text-shadow:0 2px 15px #070d2d66}
+.game-cover .game-title small{font-size:2.25cqw;letter-spacing:.15em;display:block;font-weight:650;text-transform:uppercase;margin-bottom:2.4cqw;color:#b4e2ff}
+.game-cover.ion:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#080727c4,transparent 50%);z-index:0}
+.game-cover .game-title{z-index:1}
+.game-cover.circuit img{width:53%;position:absolute;right:3%;top:4%;border-radius:7%}
+.game-cover.circuit{background:radial-gradient(ellipse at right bottom,#182f77,#08172e 72%)}
+.gallery .open-cover span{background:#09142d;color:#fff}
+.gallery .work-links button.text-link:only-child{color:var(--deep)}
+.project-sample{background:var(--panel);border:1px solid var(--edge);padding:20px;border-radius:14px}
+.project-sample h4{margin:0;font-size:20px;letter-spacing:-.035em;line-height:1.3}
+.project-sample .category{margin:0 0 12px}
+.arcade{width:min(100% - 26px,740px)}
+.arcade .panel-top{min-height:56px}
+.arcade .panel-top h2{font-size:24px}
+.play-area{text-align:center;padding:12px clamp(12px,2vw,24px) 18px}
+.play-area p{font-size:14px;line-height:1.45;max-width:60ch;margin:5px auto}
+.play-area p[role=status]{font-size:16px;font-weight:650;color:var(--ink);margin-top:12px}
+.readout{display:flex;justify-content:space-between;font-size:14px;font-weight:660;color:var(--panel-text);margin-bottom:10px;font-variant-numeric:tabular-nums}
+#space{display:block;width:100%;height:auto;max-width:calc(140dvh - 425px);min-width:min(290px,100%);margin:auto;border-radius:14px;touch-action:none}
+.arc-controls{display:flex;gap:9px;justify-content:center;margin-top:14px}
+.arc-controls .btn{padding:9px 16px;min-height:44px;font-size:15px}
+.arc-controls .btn:disabled{opacity:.5;cursor:default}
+.arc-controls .steer{font-size:24px;line-height:1;min-width:58px;touch-action:none;user-select:none}
+#fly{min-width:128px}
+#case-relay{width:min(100% - 26px,540px)}
+#grid{display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100%,max(245px,calc(89dvh - 265px)),430px);padding:10px;gap:5px;border-radius:14px;background:#091734;aspect-ratio:1;margin:auto}
+#grid button{background:#172d53;position:relative;border-radius:10%;color:#869fc6;border:1px solid #28436c;touch-action:manipulation}
+#grid button.lit{background:#123975;color:#66f7e2;border-color:#27789a}
+#grid button:hover{background:#204780}
+#grid button:focus-visible,#grid .suggest{outline:3px solid white;outline-offset:-3px}
+#grid .suggest:after{position:absolute;top:6%;left:6%;content:"";width:13%;aspect-ratio:1;background:#ffcd5c;border-radius:50%}
+#grid svg{width:100%;height:100%;position:absolute;inset:0}
+#grid path{stroke:currentColor;stroke-width:11;fill:none}
+#grid circle{fill:#0a1836;stroke:currentColor;stroke-width:7}
+#grid .lit circle{fill:currentColor}
+#grid .source circle{fill:#ffc552;stroke:#fff1b4}
+@media(max-width:960px){.gallery .projects{column-gap:18px}.gallery .work-links{gap:4px 12px}}
+@media(max-width:500px){.gallery .filters button{padding:8px 13px}.gallery .projects{row-gap:24px}.arc-controls .btn{padding-inline:12px}}
+@media(max-height:520px) and (orientation:landscape){
+  .arcade .panel-top{min-height:46px;padding-block:1px}
+  .arcade .play-area{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(175px,1fr);align-items:center;gap:4px 12px;padding-block:7px}
+  #space,#grid{grid-column:1;grid-row:1/5;min-width:0;max-width:calc(137dvh - 112px)}
+  #grid{width:min(100%,calc(90dvh - 80px))}
+  .arc-controls{margin:0;gap:4px}
+  .arc-controls .btn{padding:6px 8px;min-width:40px;font-size:13px}
+  .readout,.play-area p,.play-area p[role=status]{font-size:12px;margin:0}
+}
