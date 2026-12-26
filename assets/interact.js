@@ -23,6 +23,8 @@
     mobile: ['Android', 'iOS', 'User accounts', 'Notifications', 'Offline access', 'Payments'],
     ai: ['Document search', 'Chat assistant', 'Voice input', 'Data extraction', 'Workflow automation', 'Computer vision'],
     custom: ['Client portal', 'Reporting', 'Inventory', 'API integrations', 'Team permissions', 'Data import'],
+    video: ['Product ad', 'Social media edits', 'Commercial', 'Captions', 'Colour correction', 'Sound editing'],
+    seo: ['Site audit', 'On-page SEO', 'Technical SEO', 'Google Business Profile', 'Local citations', 'Directory cleanup'],
     unsure: ['Show my services', 'Accept bookings', 'Sell online', 'Organize records', 'Answer questions', 'Automate a task']
   };
   const selected = new Set();
@@ -99,7 +101,7 @@
       else item.removeAttribute('aria-current');
       item.classList.toggle('complete',i < stage);
     });
-    title.textContent = ['What would you like to build?', 'Choose your features', 'Review your brief'][stage];
+    title.textContent = ['What do you need?', 'Choose your requirements', 'Review your brief'][stage];
     if (stage === 1) renderFeatures();
     if (stage === 2) makeBrief();
     back.hidden = stage === 0;

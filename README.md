@@ -40,3 +40,5 @@ The planner prepares a short English or Roman Urdu message. Visitors can copy it
 The site serves its own DM Sans font, Lucide icons and Simple Icons brand marks. License notices are in [assets/licenses](assets/licenses/). The home page draws its animated model locally and includes a static frame for visitors without JavaScript. The original ImageGen glass artwork is preserved in the two layers WebP files.
 
 The [Tutor Studio screenshots](https://github.com/syedhabibahmadg/ai-voice-textbook-tutor/tree/main/docs/media) show the actual app. Swing Rush, Arrow Rush and Bubble Pop use silent gameplay recordings. Brick Nova uses in-game screenshots. Prism Sort uses the first three puzzles and move rules from the Unity project. No installers are hosted here. The inline CSV example supports simple unquoted rows. The AI and computer vision walkthroughs explain the projects using fixed examples.
+
+The homepage office photograph is [People Working Together by cottonbro studio](https://www.pexels.com/photo/people-working-together-6804071/) from Pexels. It illustrates the service and does not identify staff.

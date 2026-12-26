@@ -31,6 +31,7 @@
       const active = i === index;
       tab.setAttribute('aria-selected',String(active));
       tab.tabIndex = active ? 0 : -1;
+      if (!active) panels[i].querySelector('video')?.pause();
       panels[i].hidden = !active;
     });
   }
@@ -184,4 +185,43 @@
   reduce.addEventListener('change',request);
   new ResizeObserver(request).observe(document.body);
   update();
+})();
+
+// Show one row of feedback at a time and keep every review reachable.
+(() => {
+  const tools=document.querySelector('.review-tools');
+  const cards=Array.from(document.querySelectorAll('.review-card'));
+  const buttons=tools.querySelectorAll('[data-review]');
+  const narrow=matchMedia('(max-width:650px)'), medium=matchMedia('(max-width:960px)');
+  let start=0, filtered=cards;
+  function size(){return narrow.matches ? 1 : medium.matches ? 2 : 3}
+  function show(){
+    const count=size();
+    start=Math.floor(start/count)*count;
+    cards.forEach(card=>card.hidden=true);
+    filtered.slice(start,start+count).forEach((card,i)=>{
+      card.style.setProperty('--delay',i*65+'ms');
+      card.hidden=false;
+    });
+    const end=Math.min(filtered.length,start+count);
+    document.getElementById('review-count').textContent=(start+1===end?end:(start+1)+'–'+end)+' of '+filtered.length;
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const group=button.dataset.review;
+    filtered=cards.filter(card=>group==='all'||card.dataset.group===group);
+    start=0;
+    show();
+  }));
+  document.getElementById('review-prev').onclick=()=>{
+    start=start===0?filtered.length-1:start-size();
+    show();
+  };
+  document.getElementById('review-next').onclick=()=>{
+    start=start+size()>=filtered.length?0:start+size();
+    show();
+  };
+  [narrow,medium].forEach(query=>query.addEventListener('change',show));
+  show();
+  tools.hidden=false;
 })();
