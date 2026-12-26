@@ -239,3 +239,22 @@
   show();
   tools.hidden=false;
 })();
+
+// Manual previews keep the headline stable while visitors browse projects.
+(() => {
+  const hero = document.querySelector('#studio .cinema');
+  const labels = hero.querySelectorAll('.feature-label > div');
+  const photos = hero.querySelectorAll('.feature-images img');
+  let current = 0;
+  hero.querySelectorAll('[data-step]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const step = Number(button.dataset.step);
+      current = (current + step + labels.length) % labels.length;
+      hero.style.setProperty('--slide-from', step * 7 + '%');
+      labels.forEach((label,i) => label.hidden = i !== current);
+      photos.forEach((photo,i) => photo.hidden = i + 1 !== current);
+      hero.classList.toggle('has-preview', current !== 0);
+    });
+  });
+})();
