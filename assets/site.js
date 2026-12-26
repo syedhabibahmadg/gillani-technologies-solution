@@ -78,7 +78,9 @@
       matches.textContent = count + (count === 1 ? ' project' : ' projects') + ' shown';
     }
     function restoreFilter() {
-      const match = buttons.find(item => item.dataset.filter === location.hash.slice(1));
+      const hash = location.hash.slice(1);
+      const key = ['case-swing','case-brick','case-arrow','case-reef','case-sort','case-drift','case-relay'].includes(hash) ? 'games' : hash;
+      const match = buttons.find(item => item.dataset.filter === key);
       select(match || buttons[0]);
       if (match) filters.scrollIntoView({block:'start',behavior:'instant'});
     }

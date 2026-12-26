@@ -6,13 +6,15 @@
 
 ## Website
 
-Six static pages introduce the studio, services, and public software projects. GitHub Pages serves the root of the `main` branch. No package installation or build step is needed.
+Seven static pages introduce the studio, services, and public software projects. GitHub Pages serves the root of the `main` branch. No package installation or build step is needed.
 
 | File | Content |
 | --- | --- |
 | `index.html` | Home, technologies, featured projects and FAQs |
 | `services.html` | Service descriptions and links to the enquiry form |
-| `work.html` | Filterable portfolio with walkthroughs, research and two playable games |
+| `work.html` | Filterable portfolio with walkthroughs, research and gameplay demos |
+| `courses.html` | Five development courses, free freelancing outline and WhatsApp enquiries |
+| `assets/games.js` | Studio gameplay, Brick Nova gallery and Prism Sort browser adaptation |
 | `careers.html` | Areas of interest and WhatsApp introductions for future opportunities |
 | `assets/arcade.js` | Ion Drift and Prism Relay browser games |
 | `about.html` | Studio, developer and process |
@@ -37,4 +39,4 @@ The planner prepares a short English or Roman Urdu message. Visitors can copy it
 
 The site serves its own DM Sans font, Lucide icons and Simple Icons brand marks. License notices are in [assets/licenses](assets/licenses/). The home page draws its animated model locally and includes a static frame for visitors without JavaScript. The original ImageGen glass artwork is preserved in the two layers WebP files.
 
-The [Tutor Studio screenshots](https://github.com/syedhabibahmadg/ai-voice-textbook-tutor/tree/main/docs/media) show the actual app. The other project cards are illustrations. The inline CSV example supports simple unquoted rows. The AI and computer vision walkthroughs explain the projects using fixed examples.
+The [Tutor Studio screenshots](https://github.com/syedhabibahmadg/ai-voice-textbook-tutor/tree/main/docs/media) show the actual app. Swing Rush, Arrow Rush and Bubble Pop use silent gameplay recordings. Brick Nova uses in-game screenshots. Prism Sort uses the first three puzzles and move rules from the Unity project. No installers are hosted here. The inline CSV example supports simple unquoted rows. The AI and computer vision walkthroughs explain the projects using fixed examples.
